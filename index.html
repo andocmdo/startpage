@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startpage</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --accent-color: #0d6efd;
+            --accent-hover: #0b5ed7;
+            --danger-color: #dc3545;
+            --danger-hover: #bb2d3b;
+            --success-color: #198754;
+            --shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #212529;
+            --bg-secondary: #343a40;
+            --bg-tertiary: #495057;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --border-color: #495057;
+            --accent-color: #0d6efd;
+            --accent-hover: #3d8bfd;
+            --danger-color: #dc3545;
+            --danger-hover: #e4606d;
+            --success-color: #198754;
+            --shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 2rem;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.25rem;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem 0.5rem;
+            line-height: 1;
+            display: none;
+        }
+
+        .search-clear:hover {
+            color: var(--text-primary);
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.25rem;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+            border-color: var(--danger-hover);
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 320px;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clock {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .date {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .link-group {
+            margin-bottom: 2rem;
+        }
+
+        .link-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .group-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .group-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .link-list {
+            list-style: none;
+        }
+
+        .link-item {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--bg-primary);
+            border-radius: 0.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+            transition: background-color 0.2s;
+        }
+
+        .link-item:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .link-item.dragging {
+            opacity: 0.5;
+        }
+
+        .link-item.highlight {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+        }
+
+        [data-theme="dark"] .link-item.highlight {
+            background-color: #664d03;
+            border: 1px solid #ffc107;
+        }
+
+        .link-item a {
+            color: var(--text-primary);
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .link-item a:hover {
+            color: var(--accent-color);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 0.5rem;
+            line-height: 1;
+        }
+
+        .remove-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .todo-item, .note-item {
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background-color: var(--bg-primary);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: move;
+        }
+
+        .todo-item.dragging, .note-item.dragging {
+            opacity: 0.5;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-top: 0.25rem;
+            cursor: pointer;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .todo-text {
+            flex: 1;
+            word-wrap: break-word;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .note-text {
+            flex: 1;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .add-item-form {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.25rem;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .close-modal:hover {
+            color: var(--text-primary);
+        }
+
+        .config-section {
+            margin-bottom: 2rem;
+        }
+
+        .config-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .config-group {
+            background-color: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .config-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .config-link-item {
+            background-color: var(--bg-primary);
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="page-title">Andy's Startpage</div>
+            <div class="controls">
+                <button class="btn" id="themeToggle">Toggle Theme</button>
+                <button class="btn" id="configBtn">Config</button>
+                <button class="btn" id="exportBtn">Export</button>
+                <button class="btn" id="importBtn">Import</button>
+                <input type="file" id="importFile" accept=".json" class="hidden">
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Left Column: Clock, Date & Todos -->
+            <div>
+                <div class="section">
+                    <div class="clock" id="clock">12:00 PM</div>
+                    <div class="date" id="date">Monday, January 1, 2025</div>
+                </div>
+
+                <div class="section" style="margin-top: 2rem;">
+                    <div class="section-title">Todos</div>
+                    <div id="todoList"></div>
+                    <div class="add-item-form">
+                        <input type="text" class="form-input" id="newTodoInput" placeholder="Add todo...">
+                        <button class="btn btn-primary btn-sm" id="addTodoBtn">+ Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column: Link Groups -->
+            <div>
+                <div class="section">
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search links...">
+                        <button class="search-clear" id="searchClear">×</button>
+                    </div>
+                    <div class="section-title">
+                        <span>Quick Links</span>
+                        <button class="btn btn-sm btn-primary" id="addGroupBtn">+ Group</button>
+                    </div>
+                    <div id="linkGroups"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Notes -->
+            <div>
+                <div class="section">
+                    <div class="section-title">Notes</div>
+                    <div id="noteList"></div>
+                    <div class="add-item-form">
+                        <textarea class="form-input" id="newNoteInput" placeholder="Add note..."></textarea>
+                        <button class="btn btn-primary btn-sm" id="addNoteBtn">+ Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config Modal -->
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Configuration</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="configContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure
+        let data = {
+            theme: 'light',
+            linkGroups: [],
+            todos: [],
+            notes: []
+        };
+
+        // Initialize with sample data
+        function initSampleData() {
+            data = {
+                theme: 'light',
+                linkGroups: [
+                    {
+                        id: generateId(),
+                        name: 'Development',
+                        order: 1,
+                        links: [
+                            { id: generateId(), name: 'GitHub', url: 'https://github.com' },
+                            { id: generateId(), name: 'Stack Overflow', url: 'https://stackoverflow.com' },
+                            { id: generateId(), name: 'MDN Web Docs', url: 'https://developer.mozilla.org' },
+                            { id: generateId(), name: 'CSS Tricks', url: 'https://css-tricks.com' }
+                        ]
+                    },
+                    {
+                        id: generateId(),
+                        name: 'Tools',
+                        order: 2,
+                        links: [
+                            { id: generateId(), name: 'Gmail', url: 'https://mail.google.com' },
+                            { id: generateId(), name: 'Google Drive', url: 'https://drive.google.com' },
+                            { id: generateId(), name: 'Calendar', url: 'https://calendar.google.com' },
+                            { id: generateId(), name: 'Trello', url: 'https://trello.com' }
+                        ]
+                    },
+                    {
+                        id: generateId(),
+                        name: 'News & Learning',
+                        order: 3,
+                        links: [
+                            { id: generateId(), name: 'Hacker News', url: 'https://news.ycombinator.com' },
+                            { id: generateId(), name: 'Dev.to', url: 'https://dev.to' },
+                            { id: generateId(), name: 'Medium', url: 'https://medium.com' },
+                            { id: generateId(), name: 'Reddit Programming', url: 'https://reddit.com/r/programming' }
+                        ]
+                    },
+                    {
+                        id: generateId(),
+                        name: 'Social',
+                        order: 4,
+                        links: [
+                            { id: generateId(), name: 'Twitter', url: 'https://twitter.com' },
+                            { id: generateId(), name: 'LinkedIn', url: 'https://linkedin.com' },
+                            { id: generateId(), name: 'YouTube', url: 'https://youtube.com' }
+                        ]
+                    }
+                ],
+                todos: [
+                    { id: generateId(), text: 'Review pull requests', completed: false },
+                    { id: generateId(), text: 'Update documentation', completed: false },
+                    { id: generateId(), text: 'Fix bug in login flow', completed: true },
+                    { id: generateId(), text: 'Plan sprint retrospective', completed: false },
+                    { id: generateId(), text: 'Code review for new feature', completed: false }
+                ],
+                notes: [
+                    { id: generateId(), text: 'Meeting at 2pm with design team' },
+                    { id: generateId(), text: 'Remember to backup database before deployment' },
+                    { id: generateId(), text: 'New API key expires next month' }
+                ]
+            };
+        }
+
+        // Utility functions
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function saveData() {
+            localStorage.setItem('startpageData', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('startpageData');
+            if (saved) {
+                data = JSON.parse(saved);
+            } else {
+                initSampleData();
+                saveData();
+            }
+        }
+
+        // Theme
+        function applyTheme() {
+            document.body.setAttribute('data-theme', data.theme);
+        }
+
+        function toggleTheme() {
+            data.theme = data.theme === 'light' ? 'dark' : 'light';
+            applyTheme();
+            saveData();
+        }
+
+        // Clock and Date
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const minutesStr = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('clock').textContent = `${hours}:${minutesStr} ${ampm}`;
+        }
+
+        function updateDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Link Groups
+        function renderLinkGroups() {
+            const container = document.getElementById('linkGroups');
+            const sortedGroups = [...data.linkGroups].sort((a, b) => a.order - b.order);
+
+            container.innerHTML = sortedGroups.map(group => `
+                <div class="link-group" data-group-id="${group.id}">
+                    <div class="group-header">
+                        <div class="group-title">${escapeHtml(group.name)}</div>
+                        <div class="group-controls">
+                            <button class="btn btn-sm btn-primary add-link-btn" data-group-id="${group.id}">+ Link</button>
+                            <button class="btn btn-sm btn-danger remove-group-btn" data-group-id="${group.id}">×</button>
+                        </div>
+                    </div>
+                    <ul class="link-list" data-group-id="${group.id}">
+                        ${group.links.map(link => `
+                            <li class="link-item" draggable="true" data-link-id="${link.id}">
+                                <a href="${escapeHtml(link.url)}" target="_blank">${escapeHtml(link.name)}</a>
+                                <button class="remove-btn remove-link-btn" data-group-id="${group.id}" data-link-id="${link.id}">×</button>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            attachLinkGroupListeners();
+            attachDragListeners('.link-item', handleLinkDragStart, handleLinkDragOver, handleLinkDrop);
+        }
+
+        function attachLinkGroupListeners() {
+            document.querySelectorAll('.add-link-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const groupId = e.target.dataset.groupId;
+                    addLink(groupId);
+                });
+            });
+
+            document.querySelectorAll('.remove-group-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const groupId = e.target.dataset.groupId;
+                    if (confirm('Remove this group and all its links?')) {
+                        removeGroup(groupId);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-link-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const groupId = e.target.dataset.groupId;
+                    const linkId = e.target.dataset.linkId;
+                    removeLink(groupId, linkId);
+                });
+            });
+        }
+
+        function addGroup() {
+            const name = prompt('Enter group name:');
+            if (name) {
+                const newGroup = {
+                    id: generateId(),
+                    name: name,
+                    order: data.linkGroups.length + 1,
+                    links: []
+                };
+                data.linkGroups.push(newGroup);
+                saveData();
+                renderLinkGroups();
+            }
+        }
+
+        function removeGroup(groupId) {
+            data.linkGroups = data.linkGroups.filter(g => g.id !== groupId);
+            saveData();
+            renderLinkGroups();
+        }
+
+        function addLink(groupId) {
+            const name = prompt('Enter link name:');
+            if (!name) return;
+            const url = prompt('Enter URL:');
+            if (!url) return;
+
+            const group = data.linkGroups.find(g => g.id === groupId);
+            if (group) {
+                group.links.push({
+                    id: generateId(),
+                    name: name,
+                    url: url
+                });
+                saveData();
+                renderLinkGroups();
+            }
+        }
+
+        function removeLink(groupId, linkId) {
+            const group = data.linkGroups.find(g => g.id === groupId);
+            if (group) {
+                group.links = group.links.filter(l => l.id !== linkId);
+                saveData();
+                renderLinkGroups();
+            }
+        }
+
+        // Drag and drop for links
+        let draggedLinkElement = null;
+        let draggedLinkGroupId = null;
+
+        function handleLinkDragStart(e) {
+            draggedLinkElement = e.target;
+            draggedLinkGroupId = e.target.closest('.link-list').dataset.groupId;
+            e.target.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleLinkDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+
+            const target = e.target.closest('.link-item');
+            if (target && target !== draggedLinkElement) {
+                const list = target.parentNode;
+                const targetGroupId = list.dataset.groupId;
+
+                if (targetGroupId === draggedLinkGroupId) {
+                    const rect = target.getBoundingClientRect();
+                    const midpoint = rect.top + rect.height / 2;
+                    if (e.clientY < midpoint) {
+                        list.insertBefore(draggedLinkElement, target);
+                    } else {
+                        list.insertBefore(draggedLinkElement, target.nextSibling);
+                    }
+                }
+            }
+            return false;
+        }
+
+        function handleLinkDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            draggedLinkElement.classList.remove('dragging');
+
+            const list = draggedLinkElement.parentNode;
+            const groupId = list.dataset.groupId;
+            const group = data.linkGroups.find(g => g.id === groupId);
+
+            if (group) {
+                const newOrder = Array.from(list.children).map(li => li.dataset.linkId);
+                const reorderedLinks = newOrder.map(id => group.links.find(l => l.id === id)).filter(Boolean);
+                group.links = reorderedLinks;
+                saveData();
+            }
+
+            draggedLinkElement = null;
+            draggedLinkGroupId = null;
+            return false;
+        }
+
+        // Todos
+        function renderTodos() {
+            const container = document.getElementById('todoList');
+            container.innerHTML = data.todos.map(todo => `
+                <div class="todo-item ${todo.completed ? 'completed' : ''}" draggable="true" data-todo-id="${todo.id}">
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} data-todo-id="${todo.id}">
+                    <div class="todo-text">${escapeHtml(todo.text)}</div>
+                    <button class="remove-btn remove-todo-btn" data-todo-id="${todo.id}">×</button>
+                </div>
+            `).join('');
+
+            attachTodoListeners();
+            attachDragListeners('.todo-item', handleTodoDragStart, handleTodoDragOver, handleTodoDrop);
+        }
+
+        function attachTodoListeners() {
+            document.querySelectorAll('.todo-item input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const todoId = e.target.dataset.todoId;
+                    const todo = data.todos.find(t => t.id === todoId);
+                    if (todo) {
+                        todo.completed = e.target.checked;
+                        saveData();
+                        renderTodos();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-todo-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const todoId = e.target.dataset.todoId;
+                    data.todos = data.todos.filter(t => t.id !== todoId);
+                    saveData();
+                    renderTodos();
+                });
+            });
+        }
+
+        function addTodo() {
+            const input = document.getElementById('newTodoInput');
+            const text = input.value.trim();
+            if (text) {
+                data.todos.push({
+                    id: generateId(),
+                    text: text,
+                    completed: false
+                });
+                input.value = '';
+                saveData();
+                renderTodos();
+            }
+        }
+
+        // Drag and drop for todos
+        let draggedTodoElement = null;
+
+        function handleTodoDragStart(e) {
+            draggedTodoElement = e.target;
+            e.target.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleTodoDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+
+            const target = e.target.closest('.todo-item');
+            if (target && target !== draggedTodoElement) {
+                const container = document.getElementById('todoList');
+                const rect = target.getBoundingClientRect();
+                const midpoint = rect.top + rect.height / 2;
+                if (e.clientY < midpoint) {
+                    container.insertBefore(draggedTodoElement, target);
+                } else {
+                    container.insertBefore(draggedTodoElement, target.nextSibling);
+                }
+            }
+            return false;
+        }
+
+        function handleTodoDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            draggedTodoElement.classList.remove('dragging');
+
+            const container = document.getElementById('todoList');
+            const newOrder = Array.from(container.children).map(div => div.dataset.todoId);
+            const reorderedTodos = newOrder.map(id => data.todos.find(t => t.id === id)).filter(Boolean);
+            data.todos = reorderedTodos;
+            saveData();
+
+            draggedTodoElement = null;
+            return false;
+        }
+
+        // Notes
+        function renderNotes() {
+            const container = document.getElementById('noteList');
+            container.innerHTML = data.notes.map(note => `
+                <div class="note-item" draggable="true" data-note-id="${note.id}">
+                    <div class="note-text">${escapeHtml(note.text)}</div>
+                    <button class="remove-btn remove-note-btn" data-note-id="${note.id}">×</button>
+                </div>
+            `).join('');
+
+            attachNoteListeners();
+            attachDragListeners('.note-item', handleNoteDragStart, handleNoteDragOver, handleNoteDrop);
+        }
+
+        function attachNoteListeners() {
+            document.querySelectorAll('.remove-note-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const noteId = e.target.dataset.noteId;
+                    data.notes = data.notes.filter(n => n.id !== noteId);
+                    saveData();
+                    renderNotes();
+                });
+            });
+        }
+
+        function addNote() {
+            const input = document.getElementById('newNoteInput');
+            const text = input.value.trim();
+            if (text) {
+                data.notes.push({
+                    id: generateId(),
+                    text: text
+                });
+                input.value = '';
+                saveData();
+                renderNotes();
+            }
+        }
+
+        // Drag and drop for notes
+        let draggedNoteElement = null;
+
+        function handleNoteDragStart(e) {
+            draggedNoteElement = e.target;
+            e.target.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleNoteDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+
+            const target = e.target.closest('.note-item');
+            if (target && target !== draggedNoteElement) {
+                const container = document.getElementById('noteList');
+                const rect = target.getBoundingClientRect();
+                const midpoint = rect.top + rect.height / 2;
+                if (e.clientY < midpoint) {
+                    container.insertBefore(draggedNoteElement, target);
+                } else {
+                    container.insertBefore(draggedNoteElement, target.nextSibling);
+                }
+            }
+            return false;
+        }
+
+        function handleNoteDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            draggedNoteElement.classList.remove('dragging');
+
+            const container = document.getElementById('noteList');
+            const newOrder = Array.from(container.children).map(div => div.dataset.noteId);
+            const reorderedNotes = newOrder.map(id => data.notes.find(n => n.id === id)).filter(Boolean);
+            data.notes = reorderedNotes;
+            saveData();
+
+            draggedNoteElement = null;
+            return false;
+        }
+
+        // Generic drag and drop attachment
+        function attachDragListeners(selector, dragStartHandler, dragOverHandler, dropHandler) {
+            document.querySelectorAll(selector).forEach(item => {
+                item.addEventListener('dragstart', dragStartHandler);
+                item.addEventListener('dragover', dragOverHandler);
+                item.addEventListener('drop', dropHandler);
+                item.addEventListener('dragend', (e) => {
+                    e.target.classList.remove('dragging');
+                });
+            });
+        }
+
+        // Search
+        function handleSearch(query) {
+            const lowerQuery = query.toLowerCase().trim();
+            const clearBtn = document.getElementById('searchClear');
+
+            if (!lowerQuery) {
+                clearBtn.classList.remove('visible');
+                document.querySelectorAll('.link-item').forEach(item => {
+                    item.classList.remove('highlight');
+                    item.style.display = '';
+                });
+                return;
+            }
+
+            clearBtn.classList.add('visible');
+            document.querySelectorAll('.link-item').forEach(item => {
+                const linkText = item.querySelector('a').textContent.toLowerCase();
+                if (linkText.includes(lowerQuery)) {
+                    item.classList.add('highlight');
+                    item.style.display = '';
+                } else {
+                    item.classList.remove('highlight');
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch('');
+        }
+
+        function openHighlightedLink() {
+            const highlighted = document.querySelector('.link-item.highlight');
+            if (highlighted) {
+                const link = highlighted.querySelector('a');
+                if (link) {
+                    window.open(link.href, '_blank');
+                    clearSearch();
+                }
+            }
+        }
+
+        // Config Modal
+        function openConfigModal() {
+            renderConfigModal();
+            document.getElementById('configModal').classList.add('active');
+        }
+
+        function closeConfigModal() {
+            document.getElementById('configModal').classList.remove('active');
+            renderLinkGroups();
+        }
+
+        function renderConfigModal() {
+            const container = document.getElementById('configContent');
+            const sortedGroups = [...data.linkGroups].sort((a, b) => a.order - b.order);
+
+            container.innerHTML = `
+                <div class="config-section">
+                    <div class="config-section-title">Link Groups</div>
+                    ${sortedGroups.map(group => `
+                        <div class="config-group">
+                            <div class="config-group-header">
+                                <input type="text" class="form-input group-name-input" value="${escapeHtml(group.name)}" data-group-id="${group.id}" style="flex: 1; margin-right: 1rem;">
+                                <input type="number" class="form-input group-order-input" value="${group.order}" data-group-id="${group.id}" style="width: 80px;" min="1">
+                            </div>
+                            ${group.links.map(link => `
+                                <div class="config-link-item">
+                                    <div class="form-group">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" class="form-input link-name-input" value="${escapeHtml(link.name)}" data-group-id="${group.id}" data-link-id="${link.id}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">URL</label>
+                                        <input type="text" class="form-input link-url-input" value="${escapeHtml(link.url)}" data-group-id="${group.id}" data-link-id="${link.id}">
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn btn-primary" id="saveConfigBtn">Save Changes</button>
+            `;
+
+            attachConfigListeners();
+        }
+
+        function attachConfigListeners() {
+            document.getElementById('saveConfigBtn').addEventListener('click', saveConfig);
+        }
+
+        function saveConfig() {
+            document.querySelectorAll('.group-name-input').forEach(input => {
+                const groupId = input.dataset.groupId;
+                const group = data.linkGroups.find(g => g.id === groupId);
+                if (group) {
+                    group.name = input.value;
+                }
+            });
+
+            document.querySelectorAll('.group-order-input').forEach(input => {
+                const groupId = input.dataset.groupId;
+                const group = data.linkGroups.find(g => g.id === groupId);
+                if (group) {
+                    group.order = parseInt(input.value);
+                }
+            });
+
+            document.querySelectorAll('.link-name-input').forEach(input => {
+                const groupId = input.dataset.groupId;
+                const linkId = input.dataset.linkId;
+                const group = data.linkGroups.find(g => g.id === groupId);
+                if (group) {
+                    const link = group.links.find(l => l.id === linkId);
+                    if (link) {
+                        link.name = input.value;
+                    }
+                }
+            });
+
+            document.querySelectorAll('.link-url-input').forEach(input => {
+                const groupId = input.dataset.groupId;
+                const linkId = input.dataset.linkId;
+                const group = data.linkGroups.find(g => g.id === groupId);
+                if (group) {
+                    const link = group.links.find(l => l.id === linkId);
+                    if (link) {
+                        link.url = input.value;
+                    }
+                }
+            });
+
+            saveData();
+            closeConfigModal();
+        }
+
+        // Export/Import
+        function exportData() {
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `startpage-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImportFile(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const importedData = JSON.parse(event.target.result);
+                        if (confirm('This will replace all current data. Continue?')) {
+                            data = importedData;
+                            saveData();
+                            applyTheme();
+                            renderAll();
+                        }
+                    } catch (error) {
+                        alert('Error importing file: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+            e.target.value = '';
+        }
+
+        // Utility
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderAll() {
+            renderLinkGroups();
+            renderTodos();
+            renderNotes();
+        }
+
+        // Event listeners
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('addGroupBtn').addEventListener('click', addGroup);
+        document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+        document.getElementById('addNoteBtn').addEventListener('click', addNote);
+        document.getElementById('exportBtn').addEventListener('click', exportData);
+        document.getElementById('importBtn').addEventListener('click', importData);
+        document.getElementById('importFile').addEventListener('change', handleImportFile);
+        document.getElementById('configBtn').addEventListener('click', openConfigModal);
+        document.getElementById('closeModal').addEventListener('click', closeConfigModal);
+        document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+        document.getElementById('searchClear').addEventListener('click', clearSearch);
+
+        document.getElementById('searchInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                openHighlightedLink();
+            } else if (e.key === 'Escape') {
+                clearSearch();
+            }
+        });
+
+        document.getElementById('newTodoInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTodo();
+            }
+        });
+
+        document.getElementById('newNoteInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                addNote();
+            }
+        });
+
+        // Initialize
+        loadData();
+        applyTheme();
+        updateClock();
+        updateDate();
+        renderAll();
+
+        // Update clock every minute
+        setInterval(updateClock, 60000);
+        setInterval(updateDate, 60000);
+    </script>
+</body>
+</html>
